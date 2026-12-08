@@ -144,9 +144,9 @@ uv run python src/evaluate.py --dataset FD001 --epochs 100 --batch-size 64
 ## 8. Planned Experiments & Milestones
 
 - [x] Complete exploratory data analysis (EDA) and identify non-informative sensor channels.
-- [ ] Implement robust sliding window tensor generator with zero-leakage engine-level splits.
-- [ ] Train and optimize Random Forest baseline over statistical window aggregations.
-- [ ] Build, tune, and train 1D-CNN in PyTorch using MSE loss.
-- [ ] Build, tune, and train Bi-LSTM in PyTorch using custom asymmetric penalization loss.
-- [ ] Benchmark all models under symmetric (RMSE/MAE) and asymmetric (NASA Score) metrics, including stage-wise degradation error analysis.
-- [ ] Profile model size, memory usage, and inference latency ($ms$) across all architectures (evaluating feasibility for proposed edge deployment).
+- [x] Implement robust sliding window tensor generator with zero-leakage engine-level splits.
+- [x] Train and optimize Random Forest baseline over statistical window aggregations.
+- [x] Build, tune, and train 1D-CNN in PyTorch using MSE loss.
+- [x] Build, tune, and train Bi-LSTM in PyTorch using custom asymmetric penalization loss.
+- [x] Benchmark all models under symmetric (RMSE/MAE) and asymmetric (NASA Score) metrics, including stage-wise degradation error analysis.
+- [x] Profile model size, memory usage, and inference latency ($ms$) across all architectures (evaluating feasibility for proposed edge deployment).
