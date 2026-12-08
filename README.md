@@ -1,11 +1,6 @@
 # Remaining Useful Life (RUL) Estimation in Aircraft Gas Turbine Engines
 
-
 A deep learning and machine learning benchmark pipeline for predictive maintenance in aerospace systems, utilizing multi-sensor degradation telemetry from the NASA C-MAPSS dataset.
-
-### C. Stage-Wise Degradation & Computational Cost Analysis
-- **Degradation Stage Breakdown:** Error metrics (RMSE, MAE, NASA Score) stratified across early-life ($\text{RUL} > 80$), mid-life ($30 \le \text{RUL} \le 80$), and late critical degradation ($\text{RUL} < 30$) stages.
-- **Efficiency Profiling:** Comparison of trainable parameter count, training duration, serialized model size, and per-window inference latency ($\text{ms}$) across Random Forest/SVR, 1D-CNN, and Bi-LSTM/GRU to assess feasibility for proposed edge deployment.
 
 ---
 
@@ -14,10 +9,6 @@ A deep learning and machine learning benchmark pipeline for predictive maintenan
 Predictive maintenance in safety-critical aerospace applications requires accurate, early detection of mechanical degradation before functional failure occurs. This project implements an end-to-end telemetry processing and regression pipeline designed to predict the **Remaining Useful Life (RUL)** of commercial turbofan engines.
 
 The pipeline processes continuous multi-channel sensor streams (temperatures, pressures, rotor speeds, fuel flow ratios) across operational cycles. It contrasts conventional feature-engineered machine learning models against deep spatial and recurrent neural architectures, evaluating both standard regression loss and an asymmetric aerospace penalty metric. Edge-deployable predictive maintenance is targeted as a proposed downstream application, supported by model size and inference latency profiling.
-
-### C. Stage-Wise Degradation & Computational Cost Analysis
-- **Degradation Stage Breakdown:** Error metrics (RMSE, MAE, NASA Score) stratified across early-life ($\text{RUL} > 80$), mid-life ($30 \le \text{RUL} \le 80$), and late critical degradation ($\text{RUL} < 30$) stages.
-- **Efficiency Profiling:** Comparison of trainable parameter count, training duration, serialized model size, and per-window inference latency ($\text{ms}$) across Random Forest/SVR, 1D-CNN, and Bi-LSTM/GRU to assess feasibility for proposed edge deployment.
 
 ---
 
@@ -30,10 +21,6 @@ The pipeline processes continuous multi-channel sensor streams (temperatures, pr
 - **Input Channels:**
   - 3 Operational Flight Settings (Altitude, Mach number, Throttle resolver angle).
   - 21 Multi-point Engine Sensors (Total temperatures, bypass ratio, bleed static pressure, physical fan/core speeds, coolant bleed).
-
-### C. Stage-Wise Degradation & Computational Cost Analysis
-- **Degradation Stage Breakdown:** Error metrics (RMSE, MAE, NASA Score) stratified across early-life ($\text{RUL} > 80$), mid-life ($30 \le \text{RUL} \le 80$), and late critical degradation ($\text{RUL} < 30$) stages.
-- **Efficiency Profiling:** Comparison of trainable parameter count, training duration, serialized model size, and per-window inference latency ($\text{ms}$) across Random Forest/SVR, 1D-CNN, and Bi-LSTM/GRU to assess feasibility for proposed edge deployment.
 
 ---
 
@@ -69,10 +56,6 @@ The pipeline processes continuous multi-channel sensor streams (temperatures, pr
    For test trajectories, only the final sliding window of each engine is evaluated against the official `RUL_FD001.txt` ground truth.
 5. **Sliding-Window Generation (Sequence-to-Point):** Continuous 2D tabular logs are segmented with window length $T = 30$ and stride $1$, mapping each $(30 \times 14)$ sensor window $(t - T + 1 \dots t)$ to the scalar target $\text{RUL}(t)$.
 
-### C. Stage-Wise Degradation & Computational Cost Analysis
-- **Degradation Stage Breakdown:** Error metrics (RMSE, MAE, NASA Score) stratified across early-life ($\text{RUL} > 80$), mid-life ($30 \le \text{RUL} \le 80$), and late critical degradation ($\text{RUL} < 30$) stages.
-- **Efficiency Profiling:** Comparison of trainable parameter count, training duration, serialized model size, and per-window inference latency ($\text{ms}$) across Random Forest/SVR, 1D-CNN, and Bi-LSTM/GRU to assess feasibility for proposed edge deployment.
-
 ---
 
 ## 4. Benchmark Models
@@ -80,30 +63,10 @@ The pipeline processes continuous multi-channel sensor streams (temperatures, pr
 To fulfill rigorous academic and industrial evaluation standards, three distinct paradigms are implemented and compared:
 
 | Architecture | Model Class | Core Layers / Configuration | Primary Role |
-| :### C. Stage-Wise Degradation & Computational Cost Analysis
-- **Degradation Stage Breakdown:** Error metrics (RMSE, MAE, NASA Score) stratified across early-life ($\text{RUL} > 80$), mid-life ($30 \le \text{RUL} \le 80$), and late critical degradation ($\text{RUL} < 30$) stages.
-- **Efficiency Profiling:** Comparison of trainable parameter count, training duration, serialized model size, and per-window inference latency ($\text{ms}$) across Random Forest/SVR, 1D-CNN, and Bi-LSTM/GRU to assess feasibility for proposed edge deployment.
-
---- | :### C. Stage-Wise Degradation & Computational Cost Analysis
-- **Degradation Stage Breakdown:** Error metrics (RMSE, MAE, NASA Score) stratified across early-life ($\text{RUL} > 80$), mid-life ($30 \le \text{RUL} \le 80$), and late critical degradation ($\text{RUL} < 30$) stages.
-- **Efficiency Profiling:** Comparison of trainable parameter count, training duration, serialized model size, and per-window inference latency ($\text{ms}$) across Random Forest/SVR, 1D-CNN, and Bi-LSTM/GRU to assess feasibility for proposed edge deployment.
-
---- | :### C. Stage-Wise Degradation & Computational Cost Analysis
-- **Degradation Stage Breakdown:** Error metrics (RMSE, MAE, NASA Score) stratified across early-life ($\text{RUL} > 80$), mid-life ($30 \le \text{RUL} \le 80$), and late critical degradation ($\text{RUL} < 30$) stages.
-- **Efficiency Profiling:** Comparison of trainable parameter count, training duration, serialized model size, and per-window inference latency ($\text{ms}$) across Random Forest/SVR, 1D-CNN, and Bi-LSTM/GRU to assess feasibility for proposed edge deployment.
-
---- | :### C. Stage-Wise Degradation & Computational Cost Analysis
-- **Degradation Stage Breakdown:** Error metrics (RMSE, MAE, NASA Score) stratified across early-life ($\text{RUL} > 80$), mid-life ($30 \le \text{RUL} \le 80$), and late critical degradation ($\text{RUL} < 30$) stages.
-- **Efficiency Profiling:** Comparison of trainable parameter count, training duration, serialized model size, and per-window inference latency ($\text{ms}$) across Random Forest/SVR, 1D-CNN, and Bi-LSTM/GRU to assess feasibility for proposed edge deployment.
-
---- |
+| :--- | :--- | :--- | :--- |
 | **Baseline ML** | Random Forest / SVR | Statistical summaries (mean, std, min, max, slope across $T=30$) | Conventional benchmark baseline |
 | **ANN Config 1** | 1D-CNN | Conv1D (Filters: 64/32, Kernel: 3) + BatchNorm + ReLU + MaxPool1D + Dense Head | Local temporal pattern extraction |
 | **ANN Config 2** | Bi-LSTM / GRU | 2-Layer Bi-directional LSTM (Hidden: 64) + Spatial Dropout (0.2) + Fully Connected Linear Head | Long-range degradation history tracking |
-
-### C. Stage-Wise Degradation & Computational Cost Analysis
-- **Degradation Stage Breakdown:** Error metrics (RMSE, MAE, NASA Score) stratified across early-life ($\text{RUL} > 80$), mid-life ($30 \le \text{RUL} \le 80$), and late critical degradation ($\text{RUL} < 30$) stages.
-- **Efficiency Profiling:** Comparison of trainable parameter count, training duration, serialized model size, and per-window inference latency ($\text{ms}$) across Random Forest/SVR, 1D-CNN, and Bi-LSTM/GRU to assess feasibility for proposed edge deployment.
 
 ---
 
@@ -147,25 +110,20 @@ $$S = \sum_{i=1}^{N} s_i, \quad s_i = \begin{cases} e^{-d_i / 13} - 1, & d_i < 0
 ├── results/
 │   ├── figures/              # Degradation curves, predictions vs ground truth
 │   └── metrics_summary.csv   # Comparative performance benchmark table
-├── requirements.txt
+├── pyproject.toml            # Project dependencies managed with uv
+├── uv.lock                   # Reproducible dependency lockfile
 └── README.md
 ```
-
-### C. Stage-Wise Degradation & Computational Cost Analysis
-- **Degradation Stage Breakdown:** Error metrics (RMSE, MAE, NASA Score) stratified across early-life ($\text{RUL} > 80$), mid-life ($30 \le \text{RUL} \le 80$), and late critical degradation ($\text{RUL} < 30$) stages.
-- **Efficiency Profiling:** Comparison of trainable parameter count, training duration, serialized model size, and per-window inference latency ($\text{ms}$) across Random Forest/SVR, 1D-CNN, and Bi-LSTM/GRU to assess feasibility for proposed edge deployment.
 
 ---
 
 ## 7. Quickstart & Reproducibility
 
-### Setup Environment
+### Setup Environment (`uv`)
 ```bash
 git clone https://github.com/Mr0Ctrl/turbofan-rul-estimation.git
 cd turbofan-rul-estimation
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-pip install -r requirements.txt
+uv sync
 ```
 
 ### Download Dataset & Run Benchmark Pipeline
@@ -175,15 +133,11 @@ chmod +x scripts/download_data.sh
 ./scripts/download_data.sh
 
 # 2. Preprocess Data
-python src/data_pipeline.py --dataset FD001 --window-size 30
+uv run python src/data_pipeline.py --dataset FD001 --window-size 30
 
 # 3. Train and Evaluate All Models (ML Baseline + 1D-CNN + Bi-LSTM)
-python src/evaluate.py --dataset FD001 --epochs 100 --batch-size 64
+uv run python src/evaluate.py --dataset FD001 --epochs 100 --batch-size 64
 ```
-
-### C. Stage-Wise Degradation & Computational Cost Analysis
-- **Degradation Stage Breakdown:** Error metrics (RMSE, MAE, NASA Score) stratified across early-life ($\text{RUL} > 80$), mid-life ($30 \le \text{RUL} \le 80$), and late critical degradation ($\text{RUL} < 30$) stages.
-- **Efficiency Profiling:** Comparison of trainable parameter count, training duration, serialized model size, and per-window inference latency ($\text{ms}$) across Random Forest/SVR, 1D-CNN, and Bi-LSTM/GRU to assess feasibility for proposed edge deployment.
 
 ---
 
