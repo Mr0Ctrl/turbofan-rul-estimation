@@ -143,7 +143,7 @@ uv run python src/evaluate.py --dataset FD001 --epochs 100 --batch-size 64
 
 ## 8. Planned Experiments & Milestones
 
-- [ ] Complete exploratory data analysis (EDA) and identify non-informative sensor channels.
+- [x] Complete exploratory data analysis (EDA) and identify non-informative sensor channels.
 - [ ] Implement robust sliding window tensor generator with zero-leakage engine-level splits.
 - [ ] Train and optimize Random Forest baseline over statistical window aggregations.
 - [ ] Build, tune, and train 1D-CNN in PyTorch using MSE loss.
