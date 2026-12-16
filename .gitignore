@@ -29,3 +29,7 @@ data/processed/*.pkl
 Thumbs.db
 .vscode/
 .idea/
+
+#personal data
+*.pdf
+*.docx
